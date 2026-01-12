@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B2B NPS Hall of Fame - Celebratory Dashboard</title>
+    
+    <!-- PWA & Mobile Optimization -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#0F172A">
+    
+    <!-- SEO -->
+    <meta name="description" content="B2B NPS Hall of Fame - Celebratory Customer Feedback Dashboard">
+    <meta name="author" content="B2B Team">
+    
+    <!-- Preload Critical Resources -->
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" as="style">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Celebration Background Effects -->
+    <div class="celebration-background">
+        <div class="confetti"></div>
+        <div class="confetti"></div>
+        <div class="confetti"></div>
+        <div class="sparkle"></div>
+        <div class="sparkle"></div>
+        <div class="sparkle"></div>
+    </div>
+    
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Title Section -->
+        <header class="title-section" id="titleSection">
+            <h1 class="main-title">NPS Hall of Fame</h1>
+            <div class="title-subtitle">
+                <span class="badge-celebratory">Customer Excellence</span>
+                <div class="title-decoration" aria-hidden="true">
+                    <i class="fas fa-trophy"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-medal"></i>
+                </div>
+            </div>
+        </header>
+
+        <!-- Progress Indicator -->
+        <div class="progress-indicator kiosk-hideable" id="progressIndicator" style="display: none;">
+            <i class="fas fa-layer-group"></i>
+            Survey <span id="currentNum">1</span> of <span id="totalNum">0</span>
+        </div>
+
+        <!-- Main Card Area -->
+        <main class="main-card-area">
+            <!-- Navigation Buttons -->
+            <div class="navigation-controls kiosk-hideable">
+                <button class="nav-btn" id="prevBtn" aria-label="Previous survey" title="Previous Survey">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                
+                <!-- Card Container -->
+                <div id="cardDisplay" class="card-container" role="main">
+                    <div class="loading">
+                        <i class="fas fa-spinner fa-spin"></i>
+                        <span>Loading surveys...</span>
+                    </div>
+                </div>
+                
+                <button class="nav-btn" id="nextBtn" aria-label="Next survey" title="Next Survey">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+            
+            <!-- Status Bar -->
+            <div class="status-bar kiosk-hideable">
+                <div class="status-item">
+                    <i class="fas fa-clock"></i>
+                    <span id="lastUpdated">--:--</span>
+                </div>
+                <div class="status-item">
+                    <i class="fas fa-users"></i>
+                    <span id="surveyCount">0 Surveys</span>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <!-- Floating Action Buttons -->
+    <div class="fab-container kiosk-hideable">
+        <div class="fab-main" id="pauseBtn" aria-label="Pause carousel" title="Pause Carousel">
+            <i class="fas fa-pause"></i>
+        </div>
+        <div class="fab-menu">
+            <button class="fab-item" id="saveBtn" aria-label="Save as image" title="Save Card as Image">
+                <i class="fas fa-camera"></i>
+                <span class="fab-tooltip">Save Image</span>
+            </button>
+            <button class="fab-item" id="fullscreenBtn" aria-label="Toggle fullscreen" title="Toggle Fullscreen">
+                <i class="fas fa-expand"></i>
+                <span class="fab-tooltip">Fullscreen</span>
+            </button>
+            <button class="fab-item" id="refreshBtn" aria-label="Refresh data" title="Refresh Survey Data">
+                <i class="fas fa-sync-alt"></i>
+                <span class="fab-tooltip">Refresh</span>
+            </button>
+        </div>
+    </div>
+    
+    <!-- Image Capture Overlay -->
+    <div id="captureOverlay" class="capture-overlay">
+        <div class="capture-modal">
+            <div class="capture-header">
+                <h3><i class="fas fa-camera"></i> Capturing Card</h3>
+                <button class="capture-close" id="captureClose">&times;</button>
+            </div>
+            <div class="capture-body">
+                <div class="capture-preview-container" id="capturePreviewContainer">
+                    <div class="capture-preview" id="capturePreview"></div>
+                </div>
+                <div class="capture-status" id="captureStatus">
+                    <i class="fas fa-spinner fa-spin"></i>
+                    <span>Preparing image...</span>
+                </div>
+            </div>
+            <div class="capture-footer">
+                <button class="btn btn-secondary" id="captureCancel">Cancel</button>
+                <button class="btn btn-primary" id="captureDownload" disabled>Download Image</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
